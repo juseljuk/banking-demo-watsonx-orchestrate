@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture - Banking Demo Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>🏦 Banking Demo</h2>
+            <p class="subtitle">watsonx Orchestrate</p>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="architecture.html" class="active">🏗️ Architecture</a></li>
+            <li><a href="setup.html">🚀 Setup & Deployment</a></li>
+            <li><a href="demo-scenarios.html">🎬 Demo Scenarios</a></li>
+            <li><a href="authentication.html">🔐 Authentication</a></li>
+            <li><a href="guardrails.html">🛡️ Guardrails</a></li>
+            <li><a href="workflows.html">🔄 Workflows</a></li>
+            <li><a href="api-reference.html">📚 API Reference</a></li>
+            <li><a href="troubleshooting.html">🔧 Troubleshooting</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🏗️ System Architecture</h1>
+            <p class="lead">Complete architecture overview of the banking demo implementation</p>
+        </header>
+
+        <section>
+            <h2>Architecture Overview</h2>
+            <p>The banking demo implements a modern, cloud-native architecture using IBM watsonx Orchestrate with persistent data storage in IBM Cloudant. The system follows a multi-agent orchestration pattern with specialized agents for different banking domains.</p>
+            
+            <div class="architecture-diagram">
+                <div class="diagram-title">System Architecture Diagram</div>
+                <div class="diagram-container">
+                    <div class="diagram-layer">
+                        <div class="diagram-box customer">
+                            <div class="box-icon">👤</div>
+                            <div class="box-title">Customer</div>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-arrow">↓</div>
+                    
+                    <div class="diagram-layer">
+                        <div class="diagram-box orchestrator">
+                            <div class="box-icon">🎯</div>
+                            <div class="box-title">Banking Orchestrator</div>
+                            <div class="box-subtitle">Authentication & Routing</div>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-arrow">↓</div>
+                    
+                    <div class="diagram-layer multi">
+                        <div class="diagram-box agent">
+                            <div class="box-icon">👔</div>
+                            <div class="box-title">Customer Service</div>
+                        </div>
+                        <div class="diagram-box agent">
+                            <div class="box-icon">🔍</div>
+                            <div class="box-title">Fraud Detection</div>
+                        </div>
+                        <div class="diagram-box agent">
+                            <div class="box-icon">💰</div>
+                            <div class="box-title">Loan Processing</div>
+                        </div>
+                        <div class="diagram-box agent">
+                            <div class="box-icon">⚖️</div>
+                            <div class="box-title">Compliance</div>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-arrow">↓</div>
+                    
+                    <div class="diagram-layer">
+                        <div class="diagram-box guardrails">
+                            <div class="box-icon">🛡️</div>
+                            <div class="box-title">Guardrails</div>
+                            <div class="box-subtitle">PII • Limits • Compliance • Fraud</div>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-arrow">↓</div>
+                    
+                    <div class="diagram-layer multi">
+                        <div class="diagram-box tools">
+                            <div class="box-icon">🔧</div>
+                            <div class="box-title">Core Banking</div>
+                            <div class="box-subtitle">8 tools</div>
+                        </div>
+                        <div class="diagram-box tools">
+                            <div class="box-icon">🔍</div>
+                            <div class="box-title">Fraud Tools</div>
+                            <div class="box-subtitle">8 tools</div>
+                        </div>
+                        <div class="diagram-box tools">
+                            <div class="box-icon">💰</div>
+                            <div class="box-title">Loan Tools</div>
+                            <div class="box-subtitle">9 tools</div>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-arrow">↓</div>
+                    
+                    <div class="diagram-layer">
+                        <div class="diagram-box database">
+                            <div class="box-icon">☁️</div>
+                            <div class="box-title">IBM Cloudant</div>
+                            <div class="box-subtitle">8 NoSQL Databases</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-section">
+                <h3>Key Architectural Principles</h3>
+                <ul>
+                    <li><strong>Multi-Agent Orchestration</strong> - Specialized agents for different banking functions</li>
+                    <li><strong>Persistent Data Layer</strong> - IBM Cloudant NoSQL databases for scalable storage</li>
+                    <li><strong>Repository Pattern</strong> - Clean separation between business logic and data access</li>
+                    <li><strong>Security by Design</strong> - Guardrails integrated at every layer</li>
+                    <li><strong>Deterministic Workflows</strong> - Predictable processing for compliance-critical operations</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Component Architecture</h2>
+            
+            <div class="feature-section">
+                <h3>🎯 Agents (5 Total)</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Banking Orchestrator</h3>
+                        <p><strong>Role:</strong> Primary customer interface</p>
+                        <p><strong>Responsibilities:</strong></p>
+                        <ul style="list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Customer authentication</li>
+                            <li>Intelligent routing to specialists</li>
+                            <li>Context management</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;"><strong>Tools:</strong> authenticate_customer, get_customer_accounts</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">👔</div>
+                        <h3>Customer Service Agent</h3>
+                        <p><strong>Role:</strong> Account operations</p>
+                        <p><strong>Responsibilities:</strong></p>
+                        <ul style="list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Balance inquiries</li>
+                            <li>Transaction history</li>
+                            <li>Fund transfers</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;"><strong>Guardrails:</strong> Transaction Limits, Fraud Rules, PII Protection</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Fraud Detection Agent</h3>
+                        <p><strong>Role:</strong> Risk analysis</p>
+                        <p><strong>Responsibilities:</strong></p>
+                        <ul style="list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Real-time risk scoring</li>
+                            <li>Transaction monitoring</li>
+                            <li>Automatic blocking</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;"><strong>Guardrails:</strong> Fraud Rules, PII Protection</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Loan Processing Agent</h3>
+                        <p><strong>Role:</strong> Loan applications</p>
+                        <p><strong>Responsibilities:</strong></p>
+                        <ul style="list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Eligibility assessment</li>
+                            <li>Credit checks</li>
+                            <li>Offer generation</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;"><strong>Guardrails:</strong> Lending Compliance, PII Protection</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">⚖️</div>
+                        <h3>Compliance & Risk Agent</h3>
+                        <p><strong>Role:</strong> Regulatory compliance</p>
+                        <p><strong>Responsibilities:</strong></p>
+                        <ul style="list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>FCA compliance checks</li>
+                            <li>Audit trail generation</li>
+                            <li>Risk assessment</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;"><strong>Guardrails:</strong> PII Protection</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-section">
+                <h3>🔧 Tools & Workflows (26 Total)</h3>
+                
+                <h4>Core Banking Tools (8 tools)</h4>
+                <ul>
+                    <li><code>authenticate_customer</code> - PIN-based authentication</li>
+                    <li><code>get_customer_accounts</code> - Account list retrieval</li>
+                    <li><code>check_account_balance</code> - Balance inquiries</li>
+                    <li><code>get_recent_transactions</code> - Transaction history</li>
+                    <li><code>check_pending_deposits</code> - Pending transaction checks</li>
+                    <li><code>transfer_funds</code> - Internal transfers</li>
+                    <li><code>get_account_details</code> - Detailed account information</li>
+                    <li><code>check_credit_card_due_date</code> - Payment due dates</li>
+                </ul>
+                
+                <h4>Fraud Detection Tools (8 tools)</h4>
+                <ul>
+                    <li><code>analyze_transaction_risk</code> - Real-time risk scoring (0-100)</li>
+                    <li><code>check_fraud_history</code> - Customer fraud history</li>
+                    <li><code>verify_device</code> - Device fingerprint verification</li>
+                    <li><code>check_velocity_rules</code> - Transaction velocity checks</li>
+                    <li><code>block_transaction</code> - Block suspicious transactions</li>
+                    <li><code>send_fraud_alert</code> - Customer notifications</li>
+                    <li><code>create_fraud_case</code> - Case management</li>
+                    <li><code>get_fraud_scenario</code> - Pre-defined fraud scenarios</li>
+                </ul>
+                
+                <h4>Loan Processing Tools (9 tools)</h4>
+                <ul>
+                    <li><code>check_credit_score</code> - Credit bureau integration</li>
+                    <li><code>calculate_debt_to_income</code> - DTI calculation</li>
+                    <li><code>check_loan_eligibility</code> - Eligibility assessment</li>
+                    <li><code>generate_loan_offers</code> - Multi-offer generation</li>
+                    <li><code>get_loan_application</code> - Application retrieval</li>
+                    <li><code>initiate_loan_application</code> - Start new application</li>
+                    <li><code>submit_loan_documents</code> - Document submission</li>
+                    <li><code>disburse_loan</code> - Loan disbursement</li>
+                    <li><code>generate_loan_agreement</code> - Contract generation</li>
+                </ul>
+                
+                <h4>Agentic Workflows (1 workflow)</h4>
+                <ul>
+                    <li><code>loan_approval_workflow</code> - Deterministic loan processing (60% faster than agent-based)</li>
+                </ul>
+            </div>
+
+            <div class="feature-section">
+                <h3>🛡️ Guardrails (4 Plugins)</h3>
+                <div class="guardrails-list">
+                    <div class="guardrail-item">
+                        <span class="guardrail-badge post">Post-Invoke</span>
+                        <div>
+                            <strong>PII Protection Guardrail</strong>
+                            <p style="margin: 0.25rem 0 0 0; color: var(--text-secondary); font-size: 0.875rem;">
+                                Automatically redacts account numbers, NI numbers, emails, phone numbers, credit cards, IBANs
+                            </p>
+                        </div>
+                    </div>
+                    <div class="guardrail-item">
+                        <span class="guardrail-badge pre">Pre-Invoke</span>
+                        <div>
+                            <strong>Transaction Limit Guardrail</strong>
+                            <p style="margin: 0.25rem 0 0 0; color: var(--text-secondary); font-size: 0.875rem;">
+                                Enforces daily limits (£10k/£25k/£5k) and single transaction limit (£50k)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="guardrail-item">
+                        <span class="guardrail-badge pre">Pre-Invoke</span>
+                        <div>
+                            <strong>Lending Compliance Guardrail</strong>
+                            <p style="margin: 0.25rem 0 0 0; color: var(--text-secondary); font-size: 0.875rem;">
+                                FCA CONC 5.2A compliance: credit score (min 550), DTI (max 40%), income (min £15k)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="guardrail-item">
+                        <span class="guardrail-badge pre">Pre-Invoke</span>
+                        <div>
+                            <strong>Fraud Rules Guardrail</strong>
+                            <p style="margin: 0.25rem 0 0 0; color: var(--text-secondary); font-size: 0.875rem;">
+                                Risk scoring (0-100) with automatic blocking at critical levels (≥91)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Data Layer Architecture</h2>
+            
+            <div class="feature-section">
+                <h3>☁️ IBM Cloudant Databases (8 Databases)</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>banking_customers</h3>
+                        <p>Customer profiles, authentication credentials, personal details</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>banking_accounts</h3>
+                        <p>Account details, balances, limits, account types</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>banking_transactions</h3>
+                        <p>Transaction history, pending transactions, transfers</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>banking_credit_reports</h3>
+                        <p>Credit scores, bureau data, credit history</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>banking_devices</h3>
+                        <p>Device fingerprints, trust scores, location data</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>banking_fraud_cases</h3>
+                        <p>Fraud incidents, risk scores, investigation status</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>banking_loan_applications</h3>
+                        <p>Loan applications, offers, approval status</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>banking_audit_logs</h3>
+                        <p>Audit trails, compliance records, system events</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-section">
+                <h3>🏗️ Repository Layer (7 Repositories)</h3>
+                <p>Clean data access layer abstracting Cloudant queries:</p>
+                <ul>
+                    <li><code>CustomerRepository</code> - Customer data access and PIN verification</li>
+                    <li><code>AccountRepository</code> - Account queries and balance checks</li>
+                    <li><code>TransactionRepository</code> - Transaction history and filtering</li>
+                    <li><code>CreditReportRepository</code> - Credit data access</li>
+                    <li><code>DeviceRepository</code> - Device fingerprint queries</li>
+                    <li><code>FraudCaseRepository</code> - Fraud case management</li>
+                    <li><code>LoanApplicationRepository</code> - Loan data access</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Request Flow Architecture</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Customer Request</h3>
+                        <p>Customer initiates banking request through watsonx Orchestrate interface</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Authentication</h3>
+                        <p>Banking Orchestrator authenticates customer using Customer ID and PIN via Cloudant</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Intelligent Routing</h3>
+                        <p>Orchestrator routes request to appropriate specialist agent with customer_id</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Pre-Invoke Guardrails</h3>
+                        <p>Transaction Limits, Fraud Rules, or Lending Compliance guardrails validate request</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Tool Execution</h3>
+                        <p>Specialist agent executes Python tools which query Cloudant via repositories</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Data Retrieval</h3>
+                        <p>Cloudant returns data to tools through repository layer</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h3>Post-Invoke Guardrails</h3>
+                        <p>PII Protection guardrail sanitizes response, redacting sensitive information</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">8</div>
+                    <div class="step-content">
+                        <h3>Customer Response</h3>
+                        <p>Customer receives secure, compliant response with protected data</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Security Architecture</h2>
+            
+            <div class="architecture-diagram">
+                <div class="diagram-title">Authentication Flow Diagram</div>
+                <div class="auth-flow-diagram">
+                    <div class="auth-step">
+                        <div class="auth-icon">👤</div>
+                        <div class="auth-label">Customer</div>
+                        <div class="auth-detail">Provides ID + PIN</div>
+                    </div>
+                    <div class="auth-arrow">→</div>
+                    <div class="auth-step">
+                        <div class="auth-icon">🎯</div>
+                        <div class="auth-label">Orchestrator</div>
+                        <div class="auth-detail">Calls authenticate_customer</div>
+                    </div>
+                    <div class="auth-arrow">→</div>
+                    <div class="auth-step">
+                        <div class="auth-icon">☁️</div>
+                        <div class="auth-label">Cloudant</div>
+                        <div class="auth-detail">Validates credentials</div>
+                    </div>
+                    <div class="auth-arrow">→</div>
+                    <div class="auth-step success">
+                        <div class="auth-icon">✓</div>
+                        <div class="auth-label">Returns</div>
+                        <div class="auth-detail">customer_id + name</div>
+                    </div>
+                    <div class="auth-arrow">→</div>
+                    <div class="auth-step">
+                        <div class="auth-icon">👔</div>
+                        <div class="auth-label">Specialist</div>
+                        <div class="auth-detail">Uses customer_id</div>
+                    </div>
+                </div>
+                <div class="auth-note">
+                    <strong>Note:</strong> No session tokens - direct customer_id passing for simplicity and reliability
+                </div>
+            </div>
+            
+            <div class="feature-section">
+                <h3>Authentication Flow Details</h3>
+                <p><strong>No Session Tokens - Direct customer_id Passing:</strong></p>
+                <ol style="list-style: decimal; padding-left: 1.5rem;">
+                    <li>Customer provides Customer ID and PIN</li>
+                    <li>Orchestrator calls <code>authenticate_customer</code> tool</li>
+                    <li>Tool validates credentials against Cloudant database</li>
+                    <li>Returns <code>customer_id</code> and <code>customer_name</code> (no session token)</li>
+                    <li>Orchestrator calls <code>get_customer_accounts</code> with customer_id</li>
+                    <li>Orchestrator passes customer_id directly to specialist agents</li>
+                    <li>Specialists use customer_id with all tools</li>
+                </ol>
+            </div>
+
+            <div class="feature-section">
+                <h3>Data Protection Layers</h3>
+                <ul>
+                    <li><strong>Transport Security:</strong> HTTPS encryption for all communications</li>
+                    <li><strong>Storage Security:</strong> Cloudant encryption at rest</li>
+                    <li><strong>Access Control:</strong> Connection-based credential management</li>
+                    <li><strong>PII Protection:</strong> Automatic redaction in all responses</li>
+                    <li><strong>Audit Logging:</strong> Complete audit trail in Cloudant</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Deployment Architecture</h2>
+            
+            <div class="feature-section">
+                <h3>Production Environment</h3>
+                <ul>
+                    <li><strong>Platform:</strong> IBM watsonx Orchestrate (SaaS)</li>
+                    <li><strong>Database:</strong> IBM Cloudant (managed NoSQL)</li>
+                    <li><strong>Tools:</strong> Standalone Python tools with @tool decorator</li>
+                    <li><strong>Agents:</strong> Native watsonx Orchestrate agents</li>
+                    <li><strong>Guardrails:</strong> Python plugins (pre/post-invoke)</li>
+                </ul>
+            </div>
+
+            <div class="feature-section">
+                <h3>Configuration Management</h3>
+                <p><strong>Three-tier configuration resolution:</strong></p>
+                <ol style="list-style: decimal; padding-left: 1.5rem;">
+                    <li><strong>watsonx Orchestrate:</strong> Runtime connection lookup (production)</li>
+                    <li><strong>Environment Variables:</strong> Injected by platform</li>
+                    <li><strong>Local .env:</strong> Development only</li>
+                </ol>
+            </div>
+        </section>
+
+        <section>
+            <h2>Performance Characteristics</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">2-3s</div>
+                    <div class="metric-label">Simple Query</div>
+                    <div class="metric-detail">Balance check, account lookup</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">4-5s</div>
+                    <div class="metric-label">Multi-Step</div>
+                    <div class="metric-detail">Transfer, multi-tool operations</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value"><1s</div>
+                    <div class="metric-label">Fraud Check</div>
+                    <div class="metric-detail">Real-time risk scoring</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">5-10s</div>
+                    <div class="metric-label">Loan Processing</div>
+                    <div class="metric-detail">Full eligibility workflow</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">60%</div>
+                    <div class="metric-label">Faster</div>
+                    <div class="metric-detail">Workflows vs agents</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">80%</div>
+                    <div class="metric-label">Lower Cost</div>
+                    <div class="metric-detail">Workflows vs agents</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Scalability & Reliability</h2>
+            
+            <div class="feature-section">
+                <h3>Horizontal Scalability</h3>
+                <ul>
+                    <li><strong>Cloudant:</strong> Distributed NoSQL with automatic sharding</li>
+                    <li><strong>Agents:</strong> Stateless design enables horizontal scaling</li>
+                    <li><strong>Tools:</strong> Standalone execution, no shared state</li>
+                    <li><strong>Guardrails:</strong> Lightweight plugins, minimal overhead</li>
+                </ul>
+            </div>
+
+            <div class="feature-section">
+                <h3>Reliability Features</h3>
+                <ul>
+                    <li><strong>Database Replication:</strong> Cloudant multi-region replication</li>
+                    <li><strong>Error Handling:</strong> Graceful degradation in tools</li>
+                    <li><strong>Retry Logic:</strong> Automatic retry for transient failures</li>
+                    <li><strong>Audit Trail:</strong> Complete logging for troubleshooting</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>&copy; 2026 IBM watsonx Orchestrate Banking Demo | Version 2.0 | Last Updated: 2026-05-05</p>
+        <p>Implementation By: Bob (WXO Agent Architect)</p>
+    </footer>
+</body>
+</html>
